@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Missing Nouf 💛</title>
+  <style>
+    :root{
+      --bg1:#fff7cc;
+      --bg2:#ffe680;
+      --card:#fffef6;
+      --text:#3b2f00;
+      --accent:#ffcc00;
+      --accent2:#ffb300;
+      --shadow: 0 20px 60px rgba(59,47,0,.18);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, #fffbe6 0 18%, transparent 19%),
+        radial-gradient(circle at 80% 15%, #fffbe6 0 20%, transparent 21%),
+        radial-gradient(circle at 30% 80%, #fffbe6 0 16%, transparent 17%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Floating background hearts */
+    .floaters{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .floater{
+      position:absolute;
+      bottom:-80px;
+      opacity:.18;
+      filter: blur(.2px);
+      animation: rise linear infinite;
+      transform: translateX(0) rotate(0deg);
+      font-size: 34px;
+    }
+    @keyframes rise{
+      0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:.0;}
+      10%{ opacity:.22;}
+      100%{ transform: translateY(-120vh) translateX(120px) rotate(25deg); opacity:0;}
+    }
+
+    header{
+      position:relative;
+      z-index:2;
+      padding: 28px 18px 10px;
+      text-align:center;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:10px 14px;
+      background: rgba(255,255,255,.7);
+      border: 2px solid rgba(255,204,0,.55);
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(59,47,0,.12);
+      backdrop-filter: blur(6px);
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+    .badge span{ filter: drop-shadow(0 6px 12px rgba(59,47,0,.12)); }
+
+    main{
+      position:relative;
+      z-index:2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 18px 70px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px){
+      main{ grid-template-columns:1fr; }
+    }
+
+    .card{
+      background: rgba(255,255,255,.78);
+      border: 2px solid rgba(255,204,0,.45);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(255,204,0,.35), transparent 45%),
+        radial-gradient(circle at 70% 10%, rgba(255,179,0,.25), transparent 48%),
+        radial-gradient(circle at 35% 80%, rgba(255,204,0,.25), transparent 50%);
+      transform: rotate(8deg);
+      z-index:0;
+    }
+
+    .content{ position:relative; z-index:1; }
+
+    h1{
+      margin: 6px 0 10px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height:1.05;
+      letter-spacing:-0.8px;
+    }
+
+    .subtitle{
+      font-size: 16px;
+      opacity:.9;
+      margin-bottom: 18px;
+      line-height:1.6;
+    }
+
+    .highlight{
+      display:inline-block;
+      background: linear-gradient(90deg, rgba(255,204,0,.25), rgba(255,204,0,.0));
+      padding: 0 6px;
+      border-radius: 10px;
+      font-weight:700;
+    }
+
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 14px 0 6px;
+    }
+    .pill{
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255, 230, 128, .45);
+      border: 1px dashed rgba(59,47,0,.22);
+      font-size: 14px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .big-emoji{
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.75);
+      border: 2px solid rgba(255,204,0,.5);
+      display:grid;
+      place-items:center;
+      font-size: 46px;
+      box-shadow: 0 10px 24px rgba(59,47,0,.12);
+      margin-top: 10px;
+    }
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 16px;
+    }
+    button{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 750;
+      letter-spacing:.2px;
+      background: linear-gradient(180deg, #ffd84d, #ffbf00);
+      color: #3b2f00;
+      box-shadow: 0 12px 22px rgba(59,47,0,.18);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:hover{ transform: translateY(-2px); filter: brightness(1.02); }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .secondary{
+      background: rgba(255,255,255,.75);
+      border: 2px solid rgba(255,204,0,.55);
+      box-shadow: 0 10px 18px rgba(59,47,0,.10);
+    }
+
+    .mini{
+      font-size: 14px;
+      opacity:.85;
+      margin-top: 10px;
+      line-height:1.6;
+    }
+
+    /* Side card */
+    .side h2{
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+    .note{
+      background: rgba(255,255,255,.68);
+      border: 1px solid rgba(59,47,0,.15);
+      border-radius: 18px;
+      padding: 12px 14px;
+      line-height:1.65;
+      font-size: 15px;
+    }
+
+    .countbox{
+      margin-top: 12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .stat{
+      flex:1;
+      min-width: 140px;
+      background: rgba(255,230,128,.4);
+      border: 1px dashed rgba(59,47,0,.22);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .stat b{
+      display:block;
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform: translateX(-50%) translateY(30px);
+      background: rgba(255,255,255,.9);
+      border: 2px solid rgba(255,204,0,.6);
+      padding: 12px 14px;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(59,47,0,.18);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 5;
+      max-width: min(520px, 92vw);
+      text-align:center;
+      font-weight:650;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer{
+      position:relative;
+      z-index:2;
+      text-align:center;
+      padding: 8px 18px 28px;
+      opacity:.85;
+      font-size: 13px;
+    }
+
+    /* little sparkles that appear on click */
+    .sparkle{
+      position: fixed;
+      z-index: 4;
+      pointer-events:none;
+      font-size: 18px;
+      animation: pop .7s ease forwards;
+      filter: drop-shadow(0 8px 14px rgba(59,47,0,.18));
+    }
+    @keyframes pop{
+      0%{ transform: translate(-50%,-50%) scale(.6); opacity:0; }
+      20%{ opacity:1; }
+      100%{ transform: translate(-50%,-90px) scale(1.15); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floaters" aria-hidden="true" id="floaters"></div>
+
+  <header>
+    <div class="badge">
+      <span>💛</span>
+      <div>Missing my best friend: <strong>Nouf</strong></div>
+      <span>✨</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="content">
+        <h1>
+          Nouf… I miss you
+          <span class="highlight">SO much</span> 💛
+        </h1>
+
+        <p class="subtitle">
+          This is a tiny yellow corner of the internet made for one purpose:
+          <strong>to remind you you’re loved</strong> and extremely missed.
+          Come back soon because my days are less sparkly without you ✨
+        </p>
+
+        <div class="pill-row">
+          <div class="pill">🌼 Bestie energy: <b>99%</b></div>
+          <div class="pill">🍯 Sweetness level: <b>maximum</b></div>
+          <div class="pill">☀️ Mood: <b>waiting for Nouf</b></div>
+        </div>
+
+        <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:14px;">
+          <div class="big-emoji" title="A sunny hug for you">☀️</div>
+          <div>
+            <div class="btn-row">
+              <button id="hugBtn">Send a virtual hug 🤗</button>
+              <button class="secondary" id="messageBtn">Reveal a cute message 💌</button>
+            </div>
+
+            <p class="mini" id="miniText">
+              Click a button for a tiny surprise (and sparkles).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <div class="content">
+        <h2>Reasons I’m missing you 🫶</h2>
+        <div class="note" id="reasons">
+          • The way you make everything funny<br/>
+          • Our random voice notes<br/>
+          • The “look at this!!!” texts<br/>
+          • The comfort of just… you being you 💛
+        </div>
+
+        <div class="countbox">
+          <div class="stat">
+            Missing level
+            <b id="missLevel">∞</b>
+          </div>
+          <div class="stat">
+            Hugs owed
+            <b id="hugsOwed">7</b>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="secondary" id="addReasonBtn">Add a new reason ✍️</button>
+          <button class="secondary" id="resetBtn">Reset ✨</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast">Toast</div>
+
+  <footer>
+    Made with 💛 + bestie love. (Nouf, come back plz.)
+  </footer>
+
+  <script>
+    // Floating hearts
+    const floaters = document.getElementById("floaters");
+    const heartChoices = ["💛","✨","🌼","🍯","☀️","💫"];
+    function addFloater(){
+      const el = document.createElement("div");
+      el.className = "floater";
+      el.textContent = heartChoices[Math.floor(Math.random() * heartChoices.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (8 + Math.random() * 10) + "s";
+      el.style.fontSize = (26 + Math.random() * 28) + "px";
+      el.style.opacity = (0.10 + Math.random() * 0.18).toFixed(2);
+      floaters.appendChild(el);
+
+      // Remove after animation
+      setTimeout(() => el.remove(), 20000);
+    }
+    for(let i=0;i<18;i++) setTimeout(addFloater, i*350);
+    setInterval(addFloater, 700);
+
+    // Toast helper
+    const toast = document.getElementById("toast");
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    // Sparkles on click
+    function sparkleAt(x,y){
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      s.textContent = ["✨","💛","💫","🌼"][Math.floor(Math.random()*4)];
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      document.body.appendChild(s);
+      setTimeout(()=> s.remove(), 750);
+    }
+    document.addEventListener("click", (e) => {
+      if(e.target.tagName.toLowerCase() === "button"){
+        for(let i=0;i<7;i++){
+          setTimeout(()=> sparkleAt(e.clientX + (Math.random()*40-20), e.clientY + (Math.random()*30-15)), i*40);
+        }
+      }
+    });
+
+    // Buttons behavior
+    const hugBtn = document.getElementById("hugBtn");
+    const messageBtn = document.getElementById("messageBtn");
+    const addReasonBtn = document.getElementById("addReasonBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const miniText = document.getElementById("miniText");
+    const hugsOwed = document.getElementById("hugsOwed");
+    const reasons = document.getElementById("reasons");
+
+    const cuteMessages = [
+      "Nouf, you’re literally my sunshine in human form ☀️",
+      "Come back soon… my bestie slot is empty 💛",
+      "If missing you was a sport, I’d be a champion 🏆",
+      "You + me = chaos, laughs, and the best memories ✨",
+      "I miss you more than I miss naps (and that’s serious)."
+    ];
+
+    hugBtn.addEventListener("click", () => {
+      const current = parseInt(hugsOwed.textContent, 10);
+      hugsOwed.textContent = String(current + 1);
+      miniText.textContent = "Hug delivered. Another one is loading… 🤗💛";
+      showToast("Virtual hug sent to Nouf 🤗💛");
+    });
+
+    messageBtn.addEventListener("click", () => {
+      const msg = cuteMessages[Math.floor(Math.random()*cuteMessages.length)];
+      miniText.textContent = msg;
+      showToast("Message unlocked 💌");
+    });
+
+    addReasonBtn.addEventListener("click", () => {
+      const newReason = prompt("Add a new reason you miss Nouf 💛 (example: 'our coffee runs'):");
+      if(!newReason) return;
+      reasons.innerHTML += "<br/>• " + newReason.replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      showToast("Added ✍️");
+    });
+
+    resetBtn.addEventListener("click", () => {
+      hugsOwed.textContent = "7";
+      miniText.textContent = "Click a button for a tiny surprise (and sparkles).";
+      reasons.innerHTML =
+        "• The way you make everything funny<br/>" +
+        "• Our random voice notes<br/>" +
+        "• The “look at this!!!” texts<br/>" +
+        "• The comfort of just… you being you 💛";
+      showToast("Reset ✨");
+    });
+  </script>
+</body>
+</html>
